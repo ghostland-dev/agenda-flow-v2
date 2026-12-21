@@ -34,7 +34,7 @@ const PomodoroTimer: React.FC<PomodoroTimerProps> = ({ onSessionComplete }) => {
   
   // Initialize audio
   useEffect(() => {
-    audioRef.current = new Audio('/timer-complete.mp3');
+    audioRef.current = new Audio(import.meta.env.BASE_URL + 'timer-complete.mp3');
     return () => {
       if (timerRef.current) {
         clearInterval(timerRef.current);

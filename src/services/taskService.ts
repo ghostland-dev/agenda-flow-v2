@@ -2,6 +2,7 @@
 // Update taskService to include new functionality for templates and other features
 
 import { v4 as uuidv4 } from 'uuid';
+import { TaskService as TaskQueries } from './tasks';
 import { 
   Task, 
   TaskFilter,
@@ -18,6 +19,8 @@ const daysDifference = (date1: Date, date2: Date): number => {
 };
 
 const TaskService = {
+  ...TaskQueries,
+
   // Get all tasks with optional filtering
   getTasks: (filter?: TaskFilter): Task[] => {
     // Retrieve tasks from localStorage
